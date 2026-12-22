@@ -1,0 +1,9 @@
+id,type,priority,statement,verification,source
+R1,functional,Must,"Система відхиляє заявки зі статусом denied, якщо member=False або id порожній/некоректний.",acceptance.py::T01,variant-1
+R2,functional,Must,"Час задається цілими хвилинами в напіввідкритому інтервалі 0 <= start < end <= 480; дотик [a,b) і [b,c) не вважається перетином.",acceptance.py::T02_T05_T10,variant-1
+R3,functional,Must,"Кількість місць у заявці 1..capacity (за замовчуванням 6); сумарне навантаження в будь-якій точці дня не перевищує capacity.",acceptance.py::T03_T04_T05_T06,variant-1
+R4,functional,Must,"Повторний запит з тим самим id та ідентичними даними повертає duplicate-retry без зміни стану; інший вміст з тим самим id повертає id-conflict.",acceptance.py::T07_T08,variant-1
+R5,functional,Must,"Журнал/стан змінюється лише для статусу accepted; при відмовах стан залишається незмінним.",acceptance.py::T09,variant-1
+R6,functional,Must,"Тимчасове закриття інтервалу [c_start, c_end) блокує нові заявки, що перетинаються з ним (status=closed).",acceptance.py::T11_T12,variant-1-exp
+R7,quality,Should,"p95 часу прийняття рішення <= 500 мс на вибірці 500 запитів при однопотоковому локальному запуску.",benchmark_note,ISO-25010
+R8,constraint,Must,"Усі часові мітки та лічильники місць — цілі числа; нецілі значення або порожні інтервали відхиляються.",acceptance.py::T02,scope.md

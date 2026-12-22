@@ -1,0 +1,8 @@
+req_id,test_ids,kind,expected_outcomes,notes
+R1,T01,negative,"denied","Нечленство відхиляється"
+R2,"T02,T05,T10",boundary_and_positive,"invalid-time;accepted","Нульовий інтервал, дотик [60,120), край [450,480)"
+R3,"T03,T04,T05,T06",boundary_negative_positive,"invalid-seats;accepted;full","4+3>6 -> full; 4+2<=6 -> accepted"
+R4,"T07,T08",idempotency_and_conflict,"duplicate-retry;id-conflict","Повтор і конфлікт ID"
+R5,T09,state_integrity,"count=2","Стан змінюється лише при accepted"
+R6,"T11,T12",experiment_closure,"closed;accepted","Експеримент закриття [80,90)"
+R8,T02,negative,"invalid-time","Перевірка цілочисельних меж"
